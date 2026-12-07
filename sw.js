@@ -1,6 +1,6 @@
 /* Decision Ledger service worker: caches everything on first visit, then serves from the phone.
    Change VERSION whenever you upload a new build. */
-const VERSION='v4';
+const VERSION = 'v5';
 const CACHE='decision-ledger-'+VERSION;
 const CORE=["./", "./index.html", "./fonts.css", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./dm-sans-latin-ext-400-normal.woff2", "./dm-sans-latin-400-normal.woff2", "./dm-sans-latin-ext-500-normal.woff2", "./dm-sans-latin-500-normal.woff2", "./dm-sans-latin-ext-600-normal.woff2", "./dm-sans-latin-600-normal.woff2", "./dm-sans-latin-ext-700-normal.woff2", "./dm-sans-latin-700-normal.woff2", "./bricolage-grotesque-latin-ext-600-normal.woff2", "./bricolage-grotesque-latin-600-normal.woff2", "./bricolage-grotesque-latin-ext-700-normal.woff2", "./bricolage-grotesque-latin-700-normal.woff2"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()));});
